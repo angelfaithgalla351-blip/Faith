@@ -1,0 +1,732 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faith Hotel - Online Booking</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f0;
+    color: #24312d;
+}
+
+header {
+    background: #173b35;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #d9b875;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #d9b875;
+}
+
+.hero {
+    background: linear-gradient(#173b35bd,#173b35bd),
+    url("https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1400");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 110px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+button {
+    background: #c8a45d;
+    border: none;
+    padding: 12px 22px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+}
+
+button:hover {
+    background: #ad8a47;
+}
+
+section {
+    padding: 45px 7%;
+}
+
+h2 {
+    text-align: center;
+    color: #173b35;
+    margin-bottom: 25px;
+}
+
+.rooms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 20px;
+}
+
+.room-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px #0001;
+}
+
+.room-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.room-card h3 {
+    margin: 12px 0;
+    color: #173b35;
+}
+
+.room-card p {
+    margin: 8px 0;
+}
+
+form {
+    background: white;
+    padding: 25px;
+    max-width: 550px;
+    margin: auto;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px #0001;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+label {
+    font-weight: bold;
+}
+
+form button {
+    width: 100%;
+}
+
+.dashboard {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap: 15px;
+}
+
+.stat-box {
+    background: #173b35;
+    color: white;
+    padding: 20px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.stat-box h3 {
+    color: #d9b875;
+    font-size: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #173b35;
+    color: white;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    background: #173b35;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FAITH HOTEL</div>
+
+    <nav>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('rooms')">Rooms</a>
+        <a onclick="showPage('booking')">Booking</a>
+        <a onclick="showPage('about')">About Us</a>
+        <a onclick="showPage('contact')">Contact</a>
+        <a onclick="showPage('login')">Login</a>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+<div id="home">
+
+    <div class="hero">
+        <h1>Welcome to Faith Hotel</h1>
+        <p>Experience comfort, relaxation, and excellent hospitality.</p>
+        <button onclick="showPage('rooms')">Explore Rooms</button>
+        <button onclick="showPage('booking')">Book Now</button>
+    </div>
+
+    <section>
+        <h2>Why Choose Faith Hotel?</h2>
+        <div class="rooms">
+            <div class="room-card">
+                <h3>Comfortable Rooms</h3>
+                <p>Enjoy a relaxing and comfortable stay.</p>
+            </div>
+
+            <div class="room-card">
+                <h3>Easy Booking</h3>
+                <p>Reserve your room online anytime.</p>
+            </div>
+
+            <div class="room-card">
+                <h3>Affordable Prices</h3>
+                <p>Choose rooms that fit your budget.</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<!-- ROOMS PAGE -->
+<div id="rooms" class="hidden">
+    <section>
+        <h2>Available Rooms</h2>
+
+        <div class="rooms">
+
+            <div class="room-card">
+                <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600">
+                <h3>Standard Room</h3>
+                <p>Comfortable room for two guests.</p>
+                <p><b>₱1,500 / night</b></p>
+                <button onclick="selectRoom('Standard Room')">Book Room</button>
+            </div>
+
+            <div class="room-card">
+                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600">
+                <h3>Deluxe Room</h3>
+                <p>Spacious room with modern facilities.</p>
+                <p><b>₱2,200 / night</b></p>
+                <button onclick="selectRoom('Deluxe Room')">Book Room</button>
+            </div>
+
+            <div class="room-card">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600">
+                <h3>Family Room</h3>
+                <p>Perfect for family vacations.</p>
+                <p><b>₱3,500 / night</b></p>
+                <button onclick="selectRoom('Family Room')">Book Room</button>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+<!-- BOOKING PAGE -->
+<div id="booking" class="hidden">
+    <section>
+        <h2>Online Room Booking</h2>
+
+        <form id="bookingForm">
+
+            <label>Full Name</label>
+            <input type="text" id="guest" required>
+
+            <label>Email Address</label>
+            <input type="email" id="email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="phone" required>
+
+            <label>Select Room</label>
+            <select id="room" required>
+                <option value="">Choose Room</option>
+                <option value="Standard Room">Standard Room</option>
+                <option value="Deluxe Room">Deluxe Room</option>
+                <option value="Family Room">Family Room</option>
+            </select>
+
+            <label>Check-in Date</label>
+            <input type="date" id="checkin" required>
+
+            <label>Check-out Date</label>
+            <input type="date" id="checkout" required>
+
+            <label>Number of Guests</label>
+            <input type="number" id="guests" min="1" value="1" required>
+
+            <button type="submit">Submit Booking</button>
+
+        </form>
+    </section>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="about" class="hidden">
+    <section>
+        <h2>About Faith Hotel</h2>
+
+        <div class="room-card">
+            <p>
+                Faith Hotel is a hotel booking and management system
+                designed to make room reservations easier and more
+                convenient for customers.
+            </p>
+
+            <br>
+
+            <p>
+                Customers can view available rooms, check prices,
+                and book rooms online. The administrator can manage
+                bookings, rooms, customers, and reports through
+                the admin dashboard.
+            </p>
+        </div>
+    </section>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact" class="hidden">
+    <section>
+        <h2>Contact Us</h2>
+
+        <form id="contactForm">
+            <label>Name</label>
+            <input type="text" required>
+
+            <label>Email</label>
+            <input type="email" required>
+
+            <label>Message</label>
+            <textarea rows="5" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="login" class="hidden">
+    <section>
+        <h2>Admin Login</h2>
+
+        <form id="loginForm">
+
+            <label>Email</label>
+            <input type="email" id="adminEmail" required>
+
+            <label>Password</label>
+            <input type="password" id="adminPassword" required>
+
+            <button type="submit">Login</button>
+
+            <p style="margin-top:15px;font-size:12px">
+                Demo Email: admin@faithhotel.com<br>
+                Password: admin123
+            </p>
+
+        </form>
+    </section>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="admin" class="hidden">
+    <section>
+        <h2>Admin Dashboard</h2>
+
+        <div class="stats">
+
+            <div class="stat-box">
+                <h3 id="totalBookings">0</h3>
+                <p>Total Bookings</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="pendingBookings">0</h3>
+                <p>Pending Bookings</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="totalIncome">₱0</h3>
+                <p>Approved Booking Value</p>
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="dashboard">
+            <h3>Manage Bookings</h3>
+
+            <div style="overflow-x:auto">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Guest</th>
+                            <th>Room</th>
+                            <th>Dates</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookingList"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <button onclick="logout()">Logout</button>
+
+    </section>
+</div>
+
+<footer>
+    <h3>FAITH HOTEL</h3>
+    <p>Comfort, convenience, and hospitality.</p>
+    <p>© 2026 Faith Hotel. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(page) {
+
+    const pages = [
+        'home',
+        'rooms',
+        'booking',
+        'about',
+        'contact',
+        'login',
+        'admin'
+    ];
+
+    pages.forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+    });
+
+    document.getElementById(page).classList.remove('hidden');
+
+    window.scrollTo(0, 0);
+
+    if (page === 'admin') {
+        updateDashboard();
+    }
+}
+
+// SELECT ROOM
+
+function selectRoom(roomName) {
+    document.getElementById('room').value = roomName;
+    showPage('booking');
+}
+
+// ROOM PRICES
+
+function getPrice(room) {
+
+    if (room === 'Standard Room') return 1500;
+    if (room === 'Deluxe Room') return 2200;
+    if (room === 'Family Room') return 3500;
+
+    return 0;
+}
+
+// SAVE BOOKING
+
+let bookings = JSON.parse(
+    localStorage.getItem('faithBookings') || '[]'
+);
+
+document.getElementById('bookingForm')
+.addEventListener('submit', function(e) {
+
+    e.preventDefault();
+
+    const guest = document.getElementById('guest').value;
+    const email = document.getElementById('email').value;
+    const phone = document.getElementById('phone').value;
+    const room = document.getElementById('room').value;
+    const checkin = document.getElementById('checkin').value;
+    const checkout = document.getElementById('checkout').value;
+    const guests = Number(document.getElementById('guests').value);
+
+    const start = new Date(checkin + 'T00:00:00');
+    const end = new Date(checkout + 'T00:00:00');
+
+    const nights = (end - start) / 86400000;
+
+    if (nights <= 0) {
+        alert('Check-out must be after check-in.');
+        return;
+    }
+
+    const booking = {
+        id: Date.now(),
+        guest,
+        email,
+        phone,
+        room,
+        checkin,
+        checkout,
+        guests,
+        total: getPrice(room) * nights,
+        status: 'Pending'
+    };
+
+    bookings.push(booking);
+
+    localStorage.setItem(
+        'faithBookings',
+        JSON.stringify(bookings)
+    );
+
+    alert('Booking submitted successfully!');
+
+    this.reset();
+
+    showPage('home');
+
+});
+
+// ADMIN LOGIN
+
+document.getElementById('loginForm')
+.addEventListener('submit', function(e) {
+
+    e.preventDefault();
+
+    const email = document.getElementById('adminEmail').value;
+    const password = document.getElementById('adminPassword').value;
+
+    if (
+        email === 'admin@faithhotel.com' &&
+        password === 'admin123'
+    ) {
+
+        alert('Welcome Admin!');
+
+        showPage('admin');
+
+    } else {
+
+        alert('Invalid email or password.');
+
+    }
+
+});
+
+// ADMIN DASHBOARD
+
+function updateDashboard() {
+
+    bookings = JSON.parse(
+        localStorage.getItem('faithBookings') || '[]'
+    );
+
+    const pending = bookings.filter(
+        b => b.status === 'Pending'
+    ).length;
+
+    const income = bookings
+        .filter(b => b.status === 'Approved')
+        .reduce((sum, b) => sum + b.total, 0);
+
+    document.getElementById('totalBookings').textContent =
+        bookings.length;
+
+    document.getElementById('pendingBookings').textContent =
+        pending;
+
+    document.getElementById('totalIncome').textContent =
+        '₱' + income.toLocaleString('en-PH');
+
+    const list = document.getElementById('bookingList');
+
+    list.innerHTML = '';
+
+    if (bookings.length === 0) {
+
+        list.innerHTML =
+            '<tr><td colspan="6">No bookings available.</td></tr>';
+
+        return;
+    }
+
+    bookings.forEach((b, index) => {
+
+        const row = document.createElement('tr');
+
+        function cell(value) {
+            const td = document.createElement('td');
+            td.textContent = value;
+            return td;
+        }
+
+        row.appendChild(cell(b.guest));
+        row.appendChild(cell(b.room));
+        row.appendChild(cell(b.checkin + ' to ' + b.checkout));
+        row.appendChild(cell('₱' + b.total.toLocaleString('en-PH')));
+        row.appendChild(cell(b.status));
+
+        const action = document.createElement('td');
+
+        if (b.status === 'Pending') {
+
+            const approve = document.createElement('button');
+            approve.textContent = 'Approve';
+
+            approve.onclick = function() {
+                bookings[index].status = 'Approved';
+
+                localStorage.setItem(
+                    'faithBookings',
+                    JSON.stringify(bookings)
+                );
+
+                updateDashboard();
+            };
+
+            action.appendChild(approve);
+        }
+
+        const cancel = document.createElement('button');
+        cancel.textContent = 'Cancel';
+        cancel.style.marginLeft = '5px';
+
+        cancel.onclick = function() {
+
+            if (confirm('Cancel this booking?')) {
+
+                bookings[index].status = 'Cancelled';
+
+                localStorage.setItem(
+                    'faithBookings',
+                    JSON.stringify(bookings)
+                );
+
+                updateDashboard();
+            }
+        };
+
+        action.appendChild(cancel);
+        row.appendChild(action);
+
+        list.appendChild(row);
+
+    });
+
+}
+
+// LOGOUT
+
+function logout() {
+
+    alert('Admin logged out.');
+
+    showPage('home');
+
+}
+
+// CONTACT FORM
+
+document.getElementById('contactForm')
+.addEventListener('submit', function(e) {
+
+    e.preventDefault();
+
+    alert('Thank you for contacting Faith Hotel!');
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
